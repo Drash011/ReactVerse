@@ -1,0 +1,64 @@
+#root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    isolation: isolate;
+}
+
+main {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+section {
+    width: 100%;
+    position: relative;
+    scroll-margin-top: 84px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    section {
+        scroll-margin-top: 76px;
+    }
+    main {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    #root {
+        width: 100%;
+        overflow-x: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
