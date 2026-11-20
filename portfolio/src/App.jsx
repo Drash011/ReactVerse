@@ -1,22 +1,22 @@
-import "./App.css";
+import Header from "./components/Header.jsx";
+import Slider from "./components/Slider.jsx";
+import About from "./components/About.jsx";
+import Skills from "./components/Skills.jsx";
+import Work from "./components/Work.jsx";
+import Contact from "./components/Contact.jsx";
+import Footer from "./components/Footer.jsx";
 
-import Header from "./components/Header/Header";
-import Slider from "./components/Slider/Slider";
-import Work from "./components/Work/Work";
-import Contact from "./components/Contact/Contact";
-import Footer from "./components/Footer/Footer";
+import "./App.css";
 
 function App() {
   return (
     <>
       <Header />
-
-      <main>
-        <Slider />
-        <Work />
-        <Contact />
-      </main>
-
+      <Slider />
+      <About />
+      <Skills />
+      <Work />
+      <Contact />
       <Footer />
     </>
   );
