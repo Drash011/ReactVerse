@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -171,13 +172,13 @@ export default function Home() {
     });
   };
 
-  // INPUT DESIGN
+  // PREMIUM DESIGN CLASSES
 
   const inputClass =
-    "w-full h-[50px] rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 outline-none transition-all duration-200 placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10";
+    "h-[50px] w-full rounded-xl border border-[#e1e9e3] bg-[#f8faf8] px-4 text-sm font-medium text-[#24342d] outline-none transition-all duration-200 placeholder:font-normal placeholder:text-[#9ba89e] hover:border-[#9bb9a5] hover:bg-white focus:border-[#27866b] focus:bg-white focus:ring-4 focus:ring-[#27866b]/10";
 
   const labelClass =
-    "mb-2.5 block text-[13px] font-bold tracking-wide text-slate-700";
+    "mb-2.5 block text-[11px] font-bold uppercase tracking-[0.11em] text-[#52635a]";
 
   const errorClass = (field: string) =>
     error[field]
@@ -186,101 +187,207 @@ export default function Home() {
 
   const errorText = (field: string) =>
     error[field] ? (
-      <p className="mt-2 text-xs font-medium text-red-600">
+      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-red-600">
+        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-red-100 text-[10px]">
+          !
+        </span>
         {error[field]}
       </p>
     ) : null;
 
-  const sectionTitle = "text-lg font-bold tracking-tight text-slate-900";
+  const sectionTitle =
+    "text-[17px] font-bold tracking-tight text-[#24342d]";
 
-  const sectionDescription = "mt-1 text-sm leading-6 text-slate-500";
+  const sectionDescription =
+    "mt-1 text-[12px] leading-5 text-[#85938a]";
 
   const sectionNumber =
-    "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-sm font-bold text-blue-700";
+    "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f1eb] text-xs font-extrabold text-[#28745b]";
+
+  const sectionClass =
+    "border-b border-[#edf1ed] px-5 py-8 sm:px-8 sm:py-9 lg:px-10";
+
+  const fuelStyles: Record<string, string> = {
+    Petrol: "border-orange-200 bg-orange-50 text-orange-700",
+    Diesel: "border-slate-300 bg-slate-100 text-slate-700",
+    CNG: "border-green-200 bg-green-50 text-green-700",
+    "Electric (EV)": "border-emerald-200 bg-emerald-50 text-emerald-700",
+    Hybrid: "border-violet-200 bg-violet-50 text-violet-700",
+  };
+
+  const colorStyles: Record<string, string> = {
+    Black: "border-slate-700 bg-slate-800 text-white",
+    White: "border-slate-300 bg-white text-slate-700",
+    "Navy Blue": "border-blue-200 bg-blue-100 text-blue-800",
+    Yellow: "border-amber-200 bg-amber-100 text-amber-800",
+    Red: "border-red-200 bg-red-100 text-red-700",
+    Gray: "border-gray-300 bg-gray-200 text-gray-700",
+    Custom: "border-purple-200 bg-purple-100 text-purple-700",
+  };
 
   return (
-    <main className="min-h-screen bg-[#f5f7fb] px-4 py-8 text-slate-900 sm:px-6 lg:px-10 lg:py-10">
-      <div className="mx-auto max-w-[1600px]">
+    <main className="min-h-screen bg-[#f3f6f3] px-4 py-7 text-[#24342d] sm:px-6 sm:py-9 lg:px-10 xl:px-14">
 
-        {/* PAGE HEADER */}
+      <div className="mx-auto w-full max-w-[1450px]">
 
-        <div className="mb-9 flex flex-col justify-between gap-5 border-b border-slate-200 pb-7 sm:flex-row sm:items-center">
-          <div>
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700">
-              Automotive Management System
-            </p>
+        {/* TOP HEADER */}
 
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Vehicle Management
-            </h1>
+        <header className="relative mb-8 overflow-hidden rounded-[24px] bg-[#153d35] shadow-[0_15px_40px_rgba(21,61,53,0.12)]">
 
-            <p className="mt-2 text-sm text-slate-500">
-              Manage vehicle information, registrations and inventory.
-            </p>
-          </div>
+          <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/10" />
 
-          <div className="flex w-fit min-w-48 items-center gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-            <div className="h-10 w-1 rounded-full bg-blue-600" />
+          <div className="pointer-events-none absolute -right-8 -top-20 h-64 w-64 rounded-full border border-[#8dbba1]/15" />
+
+          <div className="pointer-events-none absolute -bottom-28 right-[30%] h-64 w-64 rounded-full bg-[#27866b]/20 blur-[80px]" />
+
+          <div className="relative grid grid-cols-1 gap-8 px-6 py-9 sm:px-9 lg:grid-cols-[1fr_auto] lg:items-center lg:px-11 lg:py-11">
 
             <div>
-              <p className="text-xs font-semibold text-slate-500">
-                Total Registered Cars
+
+              <div className="mb-5 flex items-center gap-3">
+
+                <span className="h-[2px] w-8 bg-[#9bc9a9]" />
+
+                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#b6d4bf]">
+                  Automotive Management
+                </p>
+
+              </div>
+
+              <h1 className="text-3xl font-bold leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[46px]">
+                Vehicle <span className="font-light text-[#9bc9a9]">Management</span>
+              </h1>
+
+              <p className="mt-4 max-w-xl text-[13px] leading-7 text-[#c4d5ca] sm:text-sm">
+                Manage your automotive inventory with precision. Organize
+                vehicle information, registrations and essential records
+                in one refined workspace.
               </p>
 
-              <p className="mt-0.5 text-2xl font-extrabold text-slate-900">
-                {allCarData.length}
-              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+
+                <span className="rounded-lg border border-white/15 bg-white/[0.06] px-3.5 py-2 text-[9px] font-bold tracking-[0.12em] text-[#d9e7dd]">
+                  INVENTORY CONTROL
+                </span>
+
+                <span className="rounded-lg border border-[#9bc9a9]/25 bg-[#9bc9a9]/10 px-3.5 py-2 text-[9px] font-bold tracking-[0.12em] text-[#b9d9c3]">
+                  PREMIUM DASHBOARD
+                </span>
+
+              </div>
+
             </div>
-          </div>
-        </div>
 
-        {/* FORM */}
+            {/* HEADER STATISTICS */}
+
+            <div className="grid grid-cols-2 gap-3 lg:min-w-[350px]">
+
+              <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-5 backdrop-blur-md">
+
+                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-[#9bc9a9]/15 text-xl text-[#b6d9c0]">
+                  ◈
+                </div>
+
+                <p className="text-[10px] font-semibold text-[#b8cec0]">
+                  Total Registered Cars
+                </p>
+
+                <h2 className="mt-2 text-3xl font-bold text-white">
+                  {allCarData.length.toString().padStart(2, "0")}
+                </h2>
+
+                <p className="mt-2 text-[10px] text-[#9bc9a9]">
+                  Vehicle records
+                </p>
+
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-5 backdrop-blur-md">
+
+                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-xl text-emerald-300">
+                  ✓
+                </div>
+
+                <p className="text-[10px] font-semibold text-[#b8cec0]">
+                  System Status
+                </p>
+
+                <h2 className="mt-3 text-2xl font-bold text-white">
+                  Active
+                </h2>
+
+                <p className="mt-3 text-[10px] text-emerald-300">
+                  ● Inventory system
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div className="h-[3px] bg-gradient-to-r from-transparent via-[#8dbba1] to-transparent" />
+
+        </header>
+
+        {/* REGISTRATION FORM */}
 
         <form
           onSubmit={addCarData}
-          className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+          className="overflow-hidden rounded-[22px] border border-[#e3ebe4] bg-white shadow-[0_8px_35px_rgba(32,64,44,0.045)]"
         >
-          {/* FORM HEADER */}
 
-          <div className="border-b border-slate-700 bg-[#17253d] px-6 py-7 sm:px-9">
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-300">
+          {/* FORM TITLE */}
+
+          <div className="flex flex-col justify-between gap-4 border-b border-[#edf1ed] bg-white px-5 py-7 sm:flex-row sm:items-center sm:px-8 lg:px-10">
+
+            <div>
+
+              <div className="mb-2 flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#27866b]" />
+
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#27866b]">
                   Vehicle Registration
-                </p>
-
-                <h2 className="mt-2 text-2xl font-bold text-white">
-                  {editIndex !== null ? "Edit Car Details" : "Add New Car"}
-                </h2>
-
-                <p className="mt-1 text-sm text-slate-300">
-                  {editIndex !== null
-                    ? "Update the selected vehicle information."
-                    : "Fill in the details to register a vehicle in the system."}
                 </p>
               </div>
 
-              <span className="w-fit rounded-lg border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold text-slate-200">
-                {editIndex !== null ? "EDIT MODE" : "NEW ENTRY"}
-              </span>
+              <h2 className="text-2xl font-bold tracking-tight text-[#24342d]">
+                {editIndex !== null ? "Edit Vehicle Details" : "Register New Vehicle"}
+              </h2>
+
+              <p className="mt-2 text-xs leading-5 text-[#89958d]">
+                {editIndex !== null
+                  ? "Update the information of your selected vehicle."
+                  : "Enter the vehicle details to add it to your inventory."}
+              </p>
+
             </div>
+
+            <span className="w-fit rounded-lg border border-[#d8e8dd] bg-[#edf5ef] px-4 py-2.5 text-[10px] font-bold tracking-[0.1em] text-[#28745b]">
+              {editIndex !== null ? "✎  EDIT MODE" : "✦  NEW ENTRY"}
+            </span>
+
           </div>
 
-          {/* BASIC INFORMATION */}
+          {/* SECTION 01 */}
 
-          <section className="border-b border-slate-100 px-6 py-8 sm:px-9">
-            <div className="mb-7 flex items-center gap-3">
+          <section className={sectionClass}>
+
+            <div className="mb-7 flex items-center gap-4">
+
               <div className={sectionNumber}>01</div>
 
               <div>
                 <h3 className={sectionTitle}>Basic Information</h3>
                 <p className={sectionDescription}>
-                  Vehicle brand, model and manufacturing information.
+                  Vehicle brand, model and manufacturing details.
                 </p>
               </div>
+
             </div>
 
             <div className="grid grid-cols-1 gap-x-7 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+
               <div>
                 <label className={labelClass}>
                   Car Brand <span className="text-red-500">*</span>
@@ -292,9 +399,7 @@ export default function Home() {
                   className={`${inputClass} ${errorClass("carBrand")}`}
                   onChange={(e) => setCarBrand(e.target.value)}
                 >
-                  <option value="" disabled>
-                    Select Brand
-                  </option>
+                  <option value="" disabled>Select Brand</option>
                   <option>Tata Motors</option>
                   <option>Mahindra</option>
                   <option>Maruti Suzuki</option>
@@ -347,22 +452,24 @@ export default function Home() {
                 {errorText("carYear")}
               </div>
 
-              {/* FUEL */}
+              {/* FUEL TYPE */}
 
               <div className="sm:col-span-2 lg:col-span-3">
+
                 <label className={labelClass}>
                   Fuel Type <span className="text-red-500">*</span>
                 </label>
 
                 <div className="flex flex-wrap gap-3">
+
                   {["Petrol", "Diesel", "CNG", "Electric (EV)", "Hybrid"].map(
                     (fuel) => (
                       <label
                         key={fuel}
-                        className={`flex min-w-27.5 cursor-pointer items-center justify-center gap-2 rounded-lg border px-5 py-3 text-sm font-semibold transition-all ${
+                        className={`flex min-w-[115px] cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3.5 text-xs font-bold transition-all duration-200 ${
                           carFuel === fuel
-                            ? "border-blue-600 bg-blue-50 text-blue-700"
-                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
+                            ? "border-[#27866b] bg-[#e8f1eb] text-[#17634c] shadow-sm shadow-[#27866b]/10"
+                            : "border-[#e2eae4] bg-[#f9fbf9] text-[#64736a] hover:border-[#91bba0] hover:bg-[#f1f7f2]"
                         }`}
                       >
                         <input
@@ -371,26 +478,29 @@ export default function Home() {
                           value={fuel}
                           checked={carFuel === fuel}
                           onChange={(e) => setCarFuel(e.target.value)}
-                          className="h-4 w-4 accent-blue-600"
+                          className="h-4 w-4 accent-[#27866b]"
                         />
-
                         {fuel}
                       </label>
                     ),
                   )}
+
                 </div>
 
                 {errorText("carFuel")}
+
               </div>
 
-              {/* COLOR */}
+              {/* COLORS */}
 
               <div className="sm:col-span-2 lg:col-span-3">
+
                 <label className={labelClass}>
                   Available Car Colors <span className="text-red-500">*</span>
                 </label>
 
                 <div className="flex flex-wrap gap-3">
+
                   {[
                     "Black",
                     "White",
@@ -402,10 +512,10 @@ export default function Home() {
                   ].map((color) => (
                     <label
                       key={color}
-                      className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-4 py-3 text-sm font-semibold transition-all ${
+                      className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-bold transition-all duration-200 ${
                         carColor.includes(color)
-                          ? "border-blue-600 bg-blue-50 text-blue-700"
-                          : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
+                          ? "border-[#27866b] bg-[#e8f1eb] text-[#17634c] shadow-sm"
+                          : "border-[#e2eae4] bg-[#f9fbf9] text-[#64736a] hover:border-[#91bba0] hover:bg-[#f1f7f2]"
                       }`}
                     >
                       <input
@@ -422,40 +532,48 @@ export default function Home() {
                               : state.filter((c) => c !== color),
                           );
                         }}
-                        className="h-4 w-4 accent-blue-600"
+                        className="h-4 w-4 accent-[#27866b]"
                       />
-
                       {color}
                     </label>
                   ))}
+
                 </div>
 
                 {errorText("carColor")}
+
               </div>
+
             </div>
+
           </section>
 
-          {/* PRICE */}
+          {/* SECTION 02 - PRICE */}
 
-          <section className="border-b border-slate-100 px-6 py-8 sm:px-9">
-            <div className="mb-7 flex items-center gap-3">
+          <section className={sectionClass}>
+
+            <div className="mb-7 flex items-center gap-4">
+
               <div className={sectionNumber}>02</div>
 
               <div>
                 <h3 className={sectionTitle}>Price Information</h3>
                 <p className={sectionDescription}>
-                  Enter the ex-showroom price.
+                  Enter the vehicle ex-showroom price.
                 </p>
               </div>
+
             </div>
 
-            <div className="max-w-md">
+            <div className="max-w-lg">
+
               <label className={labelClass}>
                 Ex-Showroom Price (₹) <span className="text-red-500">*</span>
               </label>
 
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-500">
+
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-base font-bold text-[#27866b]">
                   ₹
                 </span>
 
@@ -464,28 +582,37 @@ export default function Home() {
                   name="carPrice"
                   value={carPrice || ""}
                   onChange={(e) => setCarPrice(Number(e.target.value))}
-                  placeholder="Enter car price"
-                  className={`w-full h-12.5 rounded-lg border border-slate-200 bg-white pl-10 pr-4 text-sm font-semibold outline-none transition hover:border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 ${errorClass("carPrice")}`}
+                  placeholder="Enter vehicle price"
+                  className={`h-[50px] w-full rounded-xl border border-[#e1e9e3] bg-[#f8faf8] pl-11 pr-4 text-sm font-bold text-[#24342d] outline-none transition-all hover:border-[#9bb9a5] hover:bg-white focus:border-[#27866b] focus:bg-white focus:ring-4 focus:ring-[#27866b]/10 ${errorClass("carPrice")}`}
                 />
+
               </div>
 
               {errorText("carPrice")}
+
             </div>
+
           </section>
 
-          {/* LOCATION */}
+          {/* SECTION 03 - LOCATION */}
 
-          <section className="border-b border-slate-100 px-6 py-8 sm:px-9">
-            <div className="mb-7 flex items-center gap-3">
+          <section className={sectionClass}>
+
+            <div className="mb-7 flex items-center gap-4">
+
               <div className={sectionNumber}>03</div>
 
               <div>
                 <h3 className={sectionTitle}>Location Information</h3>
-                <p className={sectionDescription}>Enter the city and state.</p>
+                <p className={sectionDescription}>
+                  Enter the registered city and state.
+                </p>
               </div>
+
             </div>
 
-            <div className="grid grid-cols-1 gap-x-7 gap-y-6 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+
               <div>
                 <label className={labelClass}>
                   City <span className="text-red-500">*</span>
@@ -505,8 +632,7 @@ export default function Home() {
 
               <div>
                 <label className={labelClass}>
-                  State / Union Territory{" "}
-                  <span className="text-red-500">*</span>
+                  State / Union Territory <span className="text-red-500">*</span>
                 </label>
 
                 <select
@@ -515,9 +641,7 @@ export default function Home() {
                   className={`${inputClass} ${errorClass("carState")}`}
                   onChange={(e) => setCarState(e.target.value)}
                 >
-                  <option value="" disabled>
-                    Select State
-                  </option>
+                  <option value="" disabled>Select State</option>
 
                   <optgroup label="States">
                     {[
@@ -572,17 +696,22 @@ export default function Home() {
                       </option>
                     ))}
                   </optgroup>
+
                 </select>
 
                 {errorText("carState")}
               </div>
+
             </div>
+
           </section>
 
-          {/* CONTACT */}
+          {/* SECTION 04 - CONTACT */}
 
-          <section className="border-b border-slate-100 px-6 py-8 sm:px-9">
-            <div className="mb-7 flex items-center gap-3">
+          <section className={sectionClass}>
+
+            <div className="mb-7 flex items-center gap-4">
+
               <div className={sectionNumber}>04</div>
 
               <div>
@@ -591,9 +720,11 @@ export default function Home() {
                   Contact details associated with the vehicle.
                 </p>
               </div>
+
             </div>
 
             <div className="max-w-xl">
+
               <label className={labelClass}>
                 Email Address <span className="text-red-500">*</span>
               </label>
@@ -608,25 +739,34 @@ export default function Home() {
               />
 
               {errorText("carEmail")}
+
             </div>
+
           </section>
 
-          {/* ADDITIONAL DETAILS */}
+          {/* SECTION 05 - ADDITIONAL DETAILS */}
 
-          <section className="px-6 py-8 sm:px-9">
-            <div className="mb-7 flex items-center gap-3">
+          <section className={sectionClass}>
+
+            <div className="mb-7 flex items-center gap-4">
+
               <div className={sectionNumber}>05</div>
 
               <div>
                 <h3 className={sectionTitle}>Additional Details</h3>
                 <p className={sectionDescription}>
-                  Add a description and vehicle image.
+                  Add a detailed description and vehicle image.
                 </p>
               </div>
+
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-7">
+
+              {/* DESCRIPTION */}
+
               <div>
+
                 <label className={labelClass}>
                   Car Description <span className="text-red-500">*</span>
                 </label>
@@ -637,13 +777,17 @@ export default function Home() {
                   value={carDescription}
                   onChange={(e) => setCarDescription(e.target.value)}
                   placeholder="Enter detailed information about the vehicle..."
-                  className={`w-full resize-y rounded-lg border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 ${errorClass("carDescription")}`}
+                  className={`w-full resize-y rounded-xl border border-[#e1e9e3] bg-[#f8faf8] px-4 py-4 text-sm leading-7 text-[#24342d] outline-none transition-all placeholder:text-[#9ba89e] hover:border-[#9bb9a5] hover:bg-white focus:border-[#27866b] focus:bg-white focus:ring-4 focus:ring-[#27866b]/10 ${errorClass("carDescription")}`}
                 />
 
                 {errorText("carDescription")}
+
               </div>
 
+              {/* IMAGE URL */}
+
               <div>
+
                 <label className={labelClass}>
                   Car Image URL <span className="text-red-500">*</span>
                 </label>
@@ -659,17 +803,35 @@ export default function Home() {
 
                 {errorText("carImage")}
 
+                {/* IMAGE PREVIEW */}
+
                 {carImage && (
-                  <div className="mt-5 w-fit max-w-full rounded-xl border border-slate-200 bg-slate-50 p-3">
-                    <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Vehicle Image Preview
-                    </p>
+
+                  <div className="mt-5 overflow-hidden rounded-2xl border border-[#e1e9e3] bg-[#f8faf8] p-3 sm:max-w-[490px]">
+
+                    <div className="flex items-center justify-between px-2 py-3">
+
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#52635a]">
+                          Vehicle Image Preview
+                        </p>
+
+                        <p className="mt-1 text-[11px] text-[#93a096]">
+                          Preview of your vehicle image
+                        </p>
+                      </div>
+
+                      <span className="rounded-lg border border-[#d8e8dd] bg-[#e8f1eb] px-3 py-2 text-[9px] font-bold tracking-wider text-[#28745b]">
+                        LIVE PREVIEW
+                      </span>
+
+                    </div>
 
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={carImage}
                       alt="Car Preview"
-                      className="h-52 w-full rounded-lg object-cover sm:w-96"
+                      className="h-56 w-full rounded-xl border border-[#e1e9e3] bg-white object-cover"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}
@@ -677,99 +839,136 @@ export default function Home() {
                         e.currentTarget.style.display = "block";
                       }}
                     />
+
                   </div>
+
                 )}
+
               </div>
+
             </div>
+
           </section>
 
-          {/* ACTION BUTTONS */}
+          {/* FORM ACTIONS */}
 
-          <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-6 sm:flex-row sm:items-center sm:justify-end sm:px-9">
-            <button
-              type="button"
-              onClick={resetForm}
-              className="h-12 rounded-lg border border-slate-300 bg-white px-7 text-sm font-bold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100 active:scale-[0.98]"
-            >
-              {editIndex !== null ? "Cancel Editing" : "Reset Form"}
-            </button>
+          <div className="flex flex-col-reverse gap-3 border-t border-[#edf1ed] bg-[#f8faf8] px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
 
-            <button
-              type="submit"
-              className="h-12 rounded-lg bg-blue-700 px-9 text-sm font-bold text-white shadow-md shadow-blue-700/15 transition hover:bg-blue-800 hover:shadow-lg active:scale-[0.98]"
-            >
-              {editIndex !== null ? "Update Car Data" : "Add Car Data"}
-            </button>
+            <p className="hidden text-xs font-medium text-[#8b988f] sm:block">
+              <span className="text-red-500">*</span> Required fields
+            </p>
+
+            <div className="flex flex-col-reverse gap-3 sm:flex-row">
+
+              <button
+                type="button"
+                onClick={resetForm}
+                className="h-[49px] rounded-xl border border-[#dfe7e0] bg-white px-7 text-xs font-bold text-[#5c6b61] transition-all duration-200 hover:border-[#aabdaf] hover:bg-[#edf3ee] active:scale-[0.98]"
+              >
+                {editIndex !== null ? "Cancel Editing" : "Reset Form"}
+              </button>
+
+              <button
+                type="submit"
+                className="group flex h-[49px] items-center justify-center gap-3 rounded-xl bg-[#153d35] px-8 text-xs font-bold tracking-wide text-white shadow-lg shadow-[#153d35]/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#21634f] hover:shadow-xl active:translate-y-0 active:scale-[0.98]"
+              >
+                <span>
+                  {editIndex !== null ? "Update Vehicle" : "Register Vehicle"}
+                </span>
+
+                <span className="text-base text-[#a9d0b3] transition-transform group-hover:translate-x-1">
+                  →
+                </span>
+              </button>
+
+            </div>
+
           </div>
+
         </form>
 
-        {/* CAR INVENTORY TABLE */}
+        {/* VEHICLE INVENTORY */}
 
-        <section className="mt-10 w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <section className="mt-9 overflow-hidden rounded-[22px] border border-[#e3ebe4] bg-white shadow-[0_8px_35px_rgba(32,64,44,0.045)]">
 
-          {/* TABLE HEADER */}
+          {/* INVENTORY HEADER */}
 
-          <div className="flex flex-col justify-between gap-4 border-b border-slate-200 px-6 py-6 sm:flex-row sm:items-center sm:px-8">
+          <div className="flex flex-col justify-between gap-5 border-b border-[#edf1ed] px-5 py-7 sm:px-8 lg:flex-row lg:items-center lg:px-10">
+
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-700">
-                Vehicle Records
-              </p>
 
-              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">
-                Car Inventory
+              <div className="mb-2 flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#27866b]" />
+
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#27866b]">
+                  Inventory Overview
+                </p>
+              </div>
+
+              <h2 className="text-2xl font-bold tracking-tight text-[#24342d]">
+                Vehicle Inventory
               </h2>
 
-              <p className="mt-1 text-sm text-slate-500">
-                Complete overview of all registered vehicles.
+              <p className="mt-2 text-xs leading-5 text-[#89958d]">
+                Complete overview of your registered vehicles and records.
               </p>
+
             </div>
 
-            <div className="flex w-fit items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-5 py-3">
-              <div className="h-2 w-2 rounded-full bg-emerald-500" />
+            <div className="flex flex-wrap items-center gap-3">
 
-              <span className="text-sm font-semibold text-slate-600">
-                Total Records:
-              </span>
+              <div className="flex min-w-[150px] items-center gap-3 rounded-xl border border-[#e2eae4] bg-[#f8faf8] px-4 py-3">
 
-              <span className="text-lg font-extrabold text-slate-900">
-                {allCarData.length}
-              </span>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e8f1eb] text-lg text-[#28745b]">
+                  ◈
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-semibold text-[#89958d]">
+                    Total Vehicles
+                  </p>
+
+                  <p className="mt-0.5 text-xl font-bold text-[#24342d]">
+                    {allCarData.length.toString().padStart(2, "0")}
+                  </p>
+                </div>
+
+              </div>
+
+              <div className="flex items-center gap-2 rounded-xl border border-[#d7e8db] bg-[#edf5ef] px-4 py-3">
+
+                <span className="h-2 w-2 rounded-full bg-[#32966b]" />
+
+                <span className="text-[10px] font-bold text-[#28745b]">
+                  Active Inventory
+                </span>
+
+              </div>
+
             </div>
+
           </div>
 
-          {/* TABLE */}
+          {/* INVENTORY TABLE */}
 
           {allCarData.length > 0 ? (
-            <div className="w-full">
-              <table className="w-full table-fixed border-collapse text-left">
-                <colgroup>
-                  <col className="w-[3%]" />
-                  <col className="w-[8%]" />
-                  <col className="w-[7%]" />
-                  <col className="w-[6%]" />
-                  <col className="w-[4%]" />
-                  <col className="w-[6%]" />
-                  <col className="w-[7%]" />
-                  <col className="w-[8%]" />
-                  <col className="w-[5%]" />
-                  <col className="w-[6%]" />
-                  <col className="w-[10%]" />
-                  <col className="w-[12%]" />
-                  <col className="w-[18%]" />
-                </colgroup>
 
-                {/* TABLE HEADING */}
+            <div className="w-full overflow-x-auto">
+
+              <table className="w-full min-w-[1400px] border-collapse text-left">
 
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-100">
+
+                  <tr className="border-b border-[#e6ede7] bg-[#f7f9f7]">
+
                     {[
                       "No.",
-                      "Image",
+                      "Vehicle",
                       "Brand",
                       "Model",
                       "Year",
-                      "Fuel",
-                      "Color",
+                      "Fuel Type",
+                      "Available Colors",
                       "Price",
                       "City",
                       "State",
@@ -777,122 +976,169 @@ export default function Home() {
                       "Description",
                       "Actions",
                     ].map((heading) => (
+
                       <th
                         key={heading}
-                        className="px-1.5 py-5 text-center text-[10px] font-extrabold uppercase tracking-wide text-slate-600 sm:px-2 sm:text-[11px]"
+                        className="whitespace-nowrap px-3 py-5 text-center text-[9px] font-extrabold uppercase tracking-[0.1em] text-[#718077]"
                       >
                         {heading}
                       </th>
+
                     ))}
+
                   </tr>
+
                 </thead>
 
-                {/* TABLE BODY */}
+                <tbody className="divide-y divide-[#edf1ed]">
 
-                <tbody className="divide-y divide-slate-100">
                   {allCarData.map((car, index) => (
+
                     <tr
                       key={index}
-                      className="transition-colors duration-200 hover:bg-blue-50/60"
+                      className="group transition-colors duration-200 hover:bg-[#f5f9f5]"
                     >
+
                       {/* NUMBER */}
 
-                      <td className="wrap-break-words px-1 py-5 text-center text-xs font-bold text-slate-500">
-                        {String(index + 1).padStart(2, "0")}
+                      <td className="px-4 py-5 text-center">
+
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#edf3ee] text-[10px] font-extrabold text-[#52715d] transition-colors group-hover:bg-[#dcebe0] group-hover:text-[#17634c]">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+
                       </td>
 
                       {/* IMAGE */}
 
-                      <td className="px-1.5 py-4">
+                      <td className="px-3 py-4">
+
                         <div className="flex justify-center">
+
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={car.carImage}
                             alt={`${car.carBrand} ${car.carModel}`}
-                            className="h-12 w-full max-w-21.25 rounded-lg border border-slate-200 bg-slate-100 object-cover"
+                            className="h-14 w-24 rounded-xl border border-[#e2eae4] bg-[#f5f8f5] object-cover shadow-sm transition-transform duration-200 group-hover:scale-105"
                           />
+
                         </div>
+
                       </td>
 
                       {/* BRAND */}
 
-                      <td className="wrap-break-words px-1.5 py-5 text-center text-xs font-bold text-slate-800">
-                        {car.carBrand}
+                      <td className="px-3 py-5 text-center">
+                        <span className="text-xs font-bold text-[#283a30]">
+                          {car.carBrand}
+                        </span>
                       </td>
 
                       {/* MODEL */}
 
-                      <td className="wrap-break-words px-1.5 py-5 text-center text-xs font-semibold text-slate-700">
-                        {car.carModel}
+                      <td className="px-3 py-5 text-center">
+                        <span className="text-xs font-semibold text-[#607067]">
+                          {car.carModel}
+                        </span>
                       </td>
 
                       {/* YEAR */}
 
-                      <td className="wrap-break-words px-1 py-5 text-center text-xs text-slate-600">
-                        {car.carYear}
+                      <td className="px-3 py-5 text-center">
+                        <span className="rounded-lg bg-[#f0f4f0] px-2.5 py-1.5 text-[10px] font-bold text-[#52635a]">
+                          {car.carYear}
+                        </span>
                       </td>
 
                       {/* FUEL */}
 
-                      <td className="px-1 py-5 text-center">
-                        <span className="inline-block max-w-full wrap-break-words rounded-md border border-blue-100 bg-blue-50 px-1.5 py-1.5 text-[10px] font-bold text-blue-700">
+                      <td className="px-3 py-5 text-center">
+
+                        <span
+                          className={`inline-flex whitespace-nowrap rounded-lg border px-3 py-2 text-[9px] font-bold ${
+                            fuelStyles[car.carFuel] ||
+                            "border-slate-200 bg-slate-100 text-slate-600"
+                          }`}
+                        >
                           {car.carFuel}
                         </span>
+
                       </td>
 
-                      {/* COLOR */}
+                      {/* COLORS */}
 
-                      <td className="px-1 py-5">
-                        <div className="flex flex-wrap justify-center gap-1">
+                      <td className="px-3 py-5">
+
+                        <div className="flex max-w-[150px] flex-wrap justify-center gap-1.5">
+
                           {car.carColor.map((color: string) => (
+
                             <span
                               key={color}
-                              className="wrap-break-words rounded-md bg-slate-100 px-1.5 py-1 text-[10px] font-semibold text-slate-600"
+                              className={`rounded-md border px-2 py-1 text-[9px] font-bold ${
+                                colorStyles[color] ||
+                                "border-slate-200 bg-slate-100 text-slate-600"
+                              }`}
                             >
                               {color}
                             </span>
+
                           ))}
+
                         </div>
+
                       </td>
 
                       {/* PRICE */}
 
-                      <td className="wrap-break-words px-1 py-5 text-center text-xs font-extrabold text-slate-900">
-                        ₹{car.carPrice.toLocaleString("en-IN")}
+                      <td className="px-3 py-5 text-center">
+                        <span className="whitespace-nowrap text-xs font-extrabold text-[#17634c]">
+                          ₹{car.carPrice.toLocaleString("en-IN")}
+                        </span>
                       </td>
 
                       {/* CITY */}
 
-                      <td className="wrap-break-words px-1 py-5 text-center text-xs text-slate-600">
-                        {car.carCity}
+                      <td className="px-3 py-5 text-center">
+                        <span className="text-xs font-medium text-[#607067]">
+                          {car.carCity}
+                        </span>
                       </td>
 
                       {/* STATE */}
 
-                      <td className="wrap-break-words px-1 py-5 text-center text-xs text-slate-600">
-                        {car.carState}
+                      <td className="px-3 py-5 text-center">
+                        <span className="text-xs font-medium text-[#607067]">
+                          {car.carState}
+                        </span>
                       </td>
 
                       {/* EMAIL */}
 
-                      <td className="break-all px-1 py-5 text-center text-[10px] font-medium text-blue-700 sm:text-xs">
-                        {car.carEmail}
+                      <td className="max-w-[160px] break-all px-3 py-5 text-center">
+                        <span className="text-[10px] font-semibold text-[#28745b]">
+                          {car.carEmail}
+                        </span>
                       </td>
 
                       {/* DESCRIPTION */}
 
-                      <td className="wrap-break-words px-2 py-5 text-xs leading-5 text-slate-500">
-                        <p className="line-clamp-3">{car.carDescription}</p>
+                      <td className="max-w-[180px] px-3 py-5">
+                        <p className="line-clamp-3 text-[11px] leading-5 text-[#849087]">
+                          {car.carDescription}
+                        </p>
                       </td>
 
                       {/* ACTIONS */}
 
-                      <td className="px-1 py-5">
-                        <div className="flex flex-wrap items-center justify-center gap-1.5">
+                      <td className="px-3 py-5">
+
+                        <div className="flex items-center justify-center gap-2">
+
                           <button
                             type="button"
                             onClick={() => editCarData(index)}
-                            className="rounded-md border border-blue-200 bg-blue-50 px-2.5 py-2 text-[10px] font-bold text-blue-700 transition-all hover:border-blue-700 hover:bg-blue-700 hover:text-white sm:px-3 sm:text-xs"
+                            className="rounded-lg border border-[#cfe1d4] bg-[#edf5ef] px-3.5 py-2 text-[10px] font-bold text-[#28745b] transition-all duration-200 hover:border-[#27866b] hover:bg-[#27866b] hover:text-white active:scale-95"
                           >
                             Edit
                           </button>
@@ -900,49 +1146,92 @@ export default function Home() {
                           <button
                             type="button"
                             onClick={() => deleteCarData(index)}
-                            className="rounded-md border border-red-200 bg-red-50 px-2.5 py-2 text-[10px] font-bold text-red-600 transition-all hover:border-red-600 hover:bg-red-600 hover:text-white sm:px-3 sm:text-xs"
+                            className="rounded-lg border border-red-100 bg-red-50 px-3.5 py-2 text-[10px] font-bold text-red-600 transition-all duration-200 hover:border-red-600 hover:bg-red-600 hover:text-white active:scale-95"
                           >
                             Delete
                           </button>
+
                         </div>
+
                       </td>
+
                     </tr>
+
                   ))}
+
                 </tbody>
+
               </table>
+
             </div>
+
           ) : (
+
             /* EMPTY STATE */
 
             <div className="flex flex-col items-center justify-center px-6 py-20 text-center">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50">
-                <div className="h-7 w-9 rounded-md border-2 border-slate-400" />
+
+              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-[#dce9df] bg-[#edf5ef]">
+
+                <div className="flex h-11 w-14 items-center justify-center rounded-xl border border-[#8dbba0] bg-white text-2xl text-[#27866b]">
+                  ◈
+                </div>
+
               </div>
 
-              <h3 className="text-lg font-bold text-slate-800">
-                No Vehicle Records Found
+              <h3 className="text-lg font-bold tracking-tight text-[#283a30]">
+                No Vehicles Registered Yet
               </h3>
 
-              <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
-                There are currently no registered vehicles. Complete the
-                registration form above to add your first vehicle.
+              <p className="mt-2 max-w-sm text-xs leading-6 text-[#89958d] sm:text-sm">
+                Your inventory is currently empty. Complete the registration
+                form above to add your first vehicle.
               </p>
+
+              <span className="mt-5 rounded-full border border-[#d8e8dd] bg-[#edf5ef] px-4 py-2 text-[9px] font-bold uppercase tracking-[0.12em] text-[#28745b]">
+                Awaiting First Registration
+              </span>
+
             </div>
+
           )}
 
           {/* TABLE FOOTER */}
 
-          <div className="flex flex-col justify-between gap-2 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:items-center sm:px-8">
-            <p className="text-xs font-medium text-slate-500">
-              Total {allCarData.length} vehicle records
+          <div className="flex flex-col justify-between gap-2 border-t border-[#edf1ed] bg-[#f8faf8] px-5 py-4 sm:flex-row sm:items-center sm:px-8">
+
+            <p className="text-[10px] font-semibold text-[#89958d]">
+              Total{" "}
+              <span className="font-extrabold text-[#283a30]">
+                {allCarData.length}
+              </span>{" "}
+              vehicle records
             </p>
 
-            <p className="text-xs font-medium text-slate-400">
+            <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-[#9aa69e]">
               Vehicle Management System
             </p>
+
           </div>
+
         </section>
+
+        {/* FOOTER */}
+
+        <footer className="flex flex-col items-center justify-between gap-2 px-2 py-7 text-center sm:flex-row sm:text-left">
+
+          <p className="text-[10px] font-semibold tracking-[0.12em] text-[#8a998e]">
+            VEHICLE MANAGEMENT
+          </p>
+
+          <p className="text-[10px] font-medium text-[#9aa69e]">
+            Designed for smarter automotive management.
+          </p>
+
+        </footer>
+
       </div>
+
     </main>
   );
 }
