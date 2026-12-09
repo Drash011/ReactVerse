@@ -39,6 +39,26 @@ The application features a clean UI, structured form sections, responsive layout
 
 ---
 
+## 🎬 Project Explanation Video
+
+<div align="center">
+
+<a href="YOUR_YOUTUBE_VIDEO_LINK">
+
+<img src="https://youtu.be/dObdKi3J5sA"
+width="85%"
+alt="Vehicle Management System Demo"/>
+
+</a>
+
+### ▶ Watch Project Explanation
+
+Click the thumbnail to watch the complete demonstration.
+
+</div>
+
+---
+
 ## ✨ Features
 
 <table>
