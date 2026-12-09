@@ -27,7 +27,6 @@
 
 <img src="./app/ss.png" width="100%" alt="Vehicle Management System Screenshot" />
 
-
 ---
 
 ## 📌 About The Project
