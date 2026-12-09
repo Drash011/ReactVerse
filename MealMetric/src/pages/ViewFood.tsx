@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 type FoodItem = {
   id: number;
@@ -14,6 +15,8 @@ type FoodItem = {
 
 export default function ViewFood() {
   const [searchTerm, setSearchTerm] = useState("");
+  const navigate = useNavigate();
+
   const [foodData, setFoodData] = useState<FoodItem[]>(() => {
     const savedFoodItems = localStorage.getItem("foodItems");
 
@@ -52,50 +55,62 @@ export default function ViewFood() {
     }
   };
 
-  const ExportFoodData = () => {
-    if (foodData.length === 0) {
-      alert("There are no food items to export.");
-      return;
+  const DeleteFood = (id: number) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this food item?",
+    );
+
+    if (confirmDelete) {
+      const updatedFoodData = foodData.filter((food) => food.id !== id);
+      setFoodData(updatedFoodData);
+      localStorage.setItem("foodItems", JSON.stringify(updatedFoodData));
     }
-
-    const headings = [
-      "Food Name",
-      "Category",
-      "Cuisine",
-      "Price",
-      "Description",
-      "Image",
-      "Diet",
-      "Tags",
-    ];
-
-    const rows = foodData.map((food) => [
-      food.food_name,
-      food.food_category,
-      food.food_cuisine,
-      food.food_price,
-      food.food_description,
-      food.food_image,
-      food.food_diet,
-      (food.food_tags || []).join(", "),
-    ]);
-
-    const csvContent = [headings, ...rows]
-      .map((row) =>
-        row
-          .map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`)
-          .join(","),
-      )
-      .join("\n");
-
-    const file = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(file);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "mealnest-food-items.csv";
-    link.click();
-    URL.revokeObjectURL(url);
   };
+
+  // const ExportFoodData = () => {
+  //   if (foodData.length === 0) {
+  //     alert("There are no food items to export.");
+  //     return;
+  //   }
+
+  //   const headings = [
+  //     "Food Name",
+  //     "Category",
+  //     "Cuisine",
+  //     "Price",
+  //     "Description",
+  //     "Image",
+  //     "Diet",
+  //     "Tags",
+  //   ];
+
+  //   const rows = foodData.map((food) => [
+  //     food.food_name,
+  //     food.food_category,
+  //     food.food_cuisine,
+  //     food.food_price,
+  //     food.food_description,
+  //     food.food_image,
+  //     food.food_diet,
+  //     (food.food_tags || []).join(", "),
+  //   ]);
+
+  //   const csvContent = [headings, ...rows]
+  //     .map((row) =>
+  //       row
+  //         .map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`)
+  //         .join(","),
+  //     )
+  //     .join("\n");
+
+  //   const file = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  //   const url = URL.createObjectURL(file);
+  //   const link = document.createElement("a");
+  //   link.href = url;
+  //   link.download = "mealnest-food-items.csv";
+  //   link.click();
+  //   URL.revokeObjectURL(url);
+  // };
 
   return (
     <div className="mx-auto max-w-7xl pb-12 px-4 sm:px-6 lg:px-8">
@@ -105,7 +120,7 @@ export default function ViewFood() {
         aria-hidden="true"
       >
         <div
-          className="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-[#ff80b5] to-[#f97316] opacity-10 sm:left-[calc(50%-30rem)] sm:w-288.75"
+          className="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-[#8FB7E8] to-[#24466D] opacity-10 sm:left-[calc(50%-30rem)] sm:w-288.75"
           style={{
             clipPath:
               "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
@@ -114,12 +129,12 @@ export default function ViewFood() {
       </div>
 
       {/* Page Header */}
-      <div className="mb-8 flex flex-col items-start justify-between gap-6 border-b border-gray-200/80 pb-6 pt-4 sm:flex-row sm:items-center">
+      <div className="mb-8 flex flex-col items-start justify-between gap-6 border-b border-[#DCE5EF] pb-6 pt-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#172B4D] sm:text-4xl">
             Food Database
           </h1>
-          <p className="mt-2 text-base text-gray-500">
+          <p className="mt-2 text-base text-[#64748B]">
             View, manage, and organize all the food items you've added.
           </p>
         </div>
@@ -129,7 +144,7 @@ export default function ViewFood() {
           <div className="group relative w-full sm:w-80">
             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
               <svg
-                className="h-4 w-4 text-gray-400 transition-colors group-focus-within:text-orange-500"
+                className="h-4 w-4 text-gray-400 transition-colors group-focus-within:text-[#24466D]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -148,13 +163,13 @@ export default function ViewFood() {
               placeholder="Search food, category, tags..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border border-gray-200 bg-white/80 py-2.5 pl-10 pr-10 text-sm text-gray-900 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] backdrop-blur-sm transition-all placeholder:text-gray-400 focus:border-orange-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange-500/15"
+              className="w-full rounded-xl border border-[#DCE5EF] bg-white/80 py-2.5 pl-10 pr-10 text-sm text-[#172B4D] shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] backdrop-blur-sm transition-all placeholder:text-gray-400 focus:border-[#6F9BCB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#24466D]/15"
             />
 
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm("")}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 transition-colors hover:text-orange-500"
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 transition-colors hover:text-[#24466D]"
                 type="button"
               >
                 <svg
@@ -175,58 +190,56 @@ export default function ViewFood() {
           </div>
 
           <button
-            onClick={ExportFoodData}
             type="button"
-            className="group relative shrink-0 overflow-hidden rounded-xl bg-gray-900 px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-gray-200"
+            onClick={() => navigate(`/add`)}
+            className="group relative shrink-0 overflow-hidden rounded-xl bg-[#172B4D] px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#D5E2F0]"
           >
             <span className="relative z-10 flex items-center gap-2">
-              <svg
-                className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-                />
-              </svg>
-              Export Data
+              + Add Data
             </span>
-            <div className="absolute inset-0 h-full w-full bg-linear-to-r from-orange-500 to-amber-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <div className="absolute inset-0 h-full w-full bg-linear-to-r from-[#24466D] to-[#6F9BCB] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           </button>
         </div>
       </div>
 
       {/* Food Table */}
-      <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-xl shadow-gray-200/40 backdrop-blur-sm">
+      <div className="overflow-hidden rounded-3xl border border-[#D8E3EF] bg-white shadow-[0_18px_55px_-25px_rgba(23,43,77,0.22)]">
+        <div className="border-b border-[#DCE5EF] bg-white px-5 py-4 sm:px-7">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-bold tracking-wide text-[#172B4D]">Food inventory</p>
+              <p className="mt-1 text-xs text-[#7B8BA1]">A clear overview of your menu items</p>
+            </div>
+            <span className="rounded-full border border-[#DCE7F3] bg-[#F3F7FC] px-3 py-1.5 text-xs font-semibold text-[#24466D]">
+              {filteredFoodData.length} {filteredFoodData.length === 1 ? "item" : "items"}
+            </span>
+          </div>
+        </div>
         <div className="overflow-x-auto">
-          <table className="w-full whitespace-nowrap text-left">
-            <thead className="border-b border-gray-200/80 bg-gray-50/80 text-xs uppercase tracking-wider text-gray-500">
+          <table className="w-full min-w-262.5 border-separate border-spacing-0 text-left">
+            <thead className="bg-[#172B4D] text-[11px] uppercase tracking-[0.14em] text-white/85">
               <tr>
-                <th className="px-6 py-4 font-semibold">Food Item</th>
-                <th className="px-6 py-4 font-semibold">Category</th>
-                <th className="px-6 py-4 font-semibold">Cuisine</th>
-                <th className="px-6 py-4 font-semibold">Diet</th>
-                <th className="px-6 py-4 font-semibold">Tags</th>
-                <th className="px-6 py-4 text-right font-semibold">Price</th>
-                <th className="px-6 py-4 text-center font-semibold">Actions</th>
+                <th className="rounded-tl-xl px-6 py-4 font-bold">Food item</th>
+                <th className="px-6 py-4 font-bold">Category</th>
+                <th className="px-6 py-4 font-bold">Cuisine</th>
+                <th className="px-6 py-4 font-bold">Dietary type</th>
+                <th className="px-6 py-4 font-bold">Tags</th>
+                <th className="px-6 py-4 text-right font-bold">Price</th>
+                <th className="rounded-tr-xl px-6 py-4 text-center font-bold">Actions</th>
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="text-sm [&>tr:nth-child(even)]:bg-[#F8FAFD]">
               {filteredFoodData.length > 0 ? (
                 filteredFoodData.map((food) => (
                   <tr
                     key={food.id}
-                    className="group relative cursor-default transition-all duration-300 hover:bg-linear-to-r hover:from-orange-50/50 hover:to-transparent hover:shadow-[inset_4px_0_0_0_#f97316]"
+                    className="group cursor-default transition-colors duration-200 hover:bg-[#EDF4FB] [&>td]:border-b [&>td]:border-[#EAF0F6] [&>td]:py-5 last:[&>td]:border-b-0"
                   >
                     {/* Food Name & Image */}
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-4">
-                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-gray-200/80 bg-gray-100 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:border-orange-300 group-hover:shadow-md">
+                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-[#DCE5EF] bg-[#F1F5FA] shadow-sm ring-4 ring-white transition-all duration-300 group-hover:scale-105 group-hover:border-[#A9C3DF] group-hover:shadow-md">
                           {food.food_image ? (
                             <img
                               src={food.food_image}
@@ -241,10 +254,10 @@ export default function ViewFood() {
                         </div>
 
                         <div className="min-w-0">
-                          <div className="text-base font-bold text-gray-900 transition-colors duration-200 group-hover:text-orange-600">
+                          <div className="text-[14px] font-bold text-[#172B4D] transition-colors duration-200 group-hover:text-[#24466D]">
                             {food.food_name}
                           </div>
-                          <div className="mt-0.5 max-w-55 truncate text-xs text-gray-500">
+                          <div className="mt-0.5 max-w-55 truncate text-xs text-[#64748B]">
                             {food.food_description}
                           </div>
                         </div>
@@ -252,12 +265,12 @@ export default function ViewFood() {
                     </td>
 
                     <td className="px-6 py-5">
-                      <span className="inline-flex items-center rounded-lg border border-gray-200 bg-gray-50/50 px-2.5 py-1 text-xs font-semibold text-gray-600 transition-colors group-hover:border-orange-200 group-hover:bg-white group-hover:text-gray-800">
+                      <span className="inline-flex items-center rounded-full border border-[#DCE7F3] bg-[#F1F5FA] px-3 py-1.5 text-[11px] font-bold tracking-wide text-[#385779] transition-colors group-hover:border-[#B9CDE2] group-hover:bg-white">
                         {food.food_category}
                       </span>
                     </td>
 
-                    <td className="px-6 py-5 text-sm font-medium text-gray-500 transition-colors group-hover:text-gray-800">
+                    <td className="px-6 py-5 text-sm font-medium text-[#64748B] transition-colors group-hover:text-gray-800">
                       {food.food_cuisine}
                     </td>
 
@@ -277,7 +290,7 @@ export default function ViewFood() {
                         {(food.food_tags || []).map((tag, index) => (
                           <span
                             key={`${food.id}-${tag}-${index}`}
-                            className="inline-flex items-center rounded-md border border-gray-200 bg-white px-2 py-0.5 text-[11px] font-medium text-gray-500 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-600 hover:shadow-md"
+                            className="inline-flex items-center rounded-full border border-[#DCE7F3] bg-white px-2.5 py-1 text-[10px] font-semibold text-[#62758D] shadow-[0_1px_2px_rgba(23,43,77,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A9C3DF] hover:text-[#24466D] hover:shadow-sm"
                           >
                             {tag}
                           </span>
@@ -286,17 +299,18 @@ export default function ViewFood() {
                     </td>
 
                     <td className="px-6 py-5 text-right">
-                      <span className="text-base font-extrabold text-gray-900 transition-colors group-hover:text-orange-600">
+                      <span className="inline-flex rounded-xl bg-[#EAF1F8] px-3 py-2 text-sm font-extrabold tabular-nums text-[#172B4D] transition-colors group-hover:bg-white group-hover:text-[#24466D]">
                         ₹{Number(food.food_price || 0).toFixed(2)}
                       </span>
                     </td>
 
                     <td className="px-6 py-5 text-center">
-                      <div className="flex items-center justify-center gap-2 opacity-70 transition-opacity group-hover:opacity-100">
+                      <div className="flex items-center justify-center gap-2 opacity-100 transition-opacity">
                         <button
                           type="button"
                           title="Edit"
-                          className="group/btn rounded-xl border border-gray-200 bg-white p-2 text-gray-500 transition-all duration-200 hover:-translate-y-1 hover:border-orange-300 hover:bg-orange-50 hover:text-orange-600 hover:shadow-lg hover:shadow-orange-500/20 active:scale-95"
+                          onClick={() => navigate(`/edit/${food.id}`)}
+                          className="group/btn rounded-xl border border-[#DCE5EF] bg-white p-2.5 text-[#64748B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A9C3DF] hover:bg-[#EAF1F8] hover:text-[#24466D] hover:shadow-md active:scale-95"
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -317,7 +331,8 @@ export default function ViewFood() {
                         <button
                           type="button"
                           title="Delete"
-                          className="group/btn rounded-xl border border-gray-200 bg-white p-2 text-gray-500 transition-all duration-200 hover:-translate-y-1 hover:border-red-300 hover:bg-red-50 hover:text-red-600 hover:shadow-lg hover:shadow-red-500/20 active:scale-95"
+                          onClick={() => DeleteFood(food.id)}
+                          className="group/btn rounded-xl border border-[#DCE5EF] bg-white p-2.5 text-[#64748B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-red-200 hover:bg-red-50 hover:text-red-600 hover:shadow-md active:scale-95"
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -342,7 +357,7 @@ export default function ViewFood() {
                 <tr>
                   <td colSpan={7} className="px-6 py-24 text-center">
                     <div className="flex animate-fade-in-up flex-col items-center justify-center">
-                      <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-orange-50 text-orange-500 shadow-inner">
+                      <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#EAF1F8] text-[#24466D] shadow-inner">
                         <svg
                           className="h-10 w-10"
                           fill="none"
@@ -357,10 +372,10 @@ export default function ViewFood() {
                           />
                         </svg>
                       </div>
-                      <h3 className="text-lg font-bold text-gray-900">
+                      <h3 className="text-lg font-bold text-[#172B4D]">
                         {searchTerm ? "No foods found" : "No food items yet"}
                       </h3>
-                      <p className="mt-1 max-w-sm text-sm text-gray-500">
+                      <p className="mt-1 max-w-sm text-sm text-[#64748B]">
                         {searchTerm
                           ? `We couldn't find anything matching "${searchTerm}". Try adjusting your search terms.`
                           : "Your added food items will appear here. Start by adding your first food item."}
@@ -369,7 +384,7 @@ export default function ViewFood() {
                         <button
                           type="button"
                           onClick={() => setSearchTerm("")}
-                          className="mt-6 rounded-xl bg-gray-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-gray-800 hover:shadow-lg active:scale-95"
+                          className="mt-6 rounded-xl bg-[#172B4D] px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#24466D] hover:shadow-lg active:scale-95"
                         >
                           Clear Search
                         </button>
@@ -383,14 +398,14 @@ export default function ViewFood() {
         </div>
 
         {/* Table Footer */}
-        <div className="flex items-center justify-between border-t border-gray-200/80 bg-gray-50/50 px-6 py-4 backdrop-blur-sm">
-          <span className="text-sm text-gray-500">
+        <div className="flex flex-col gap-3 border-t border-[#DCE5EF] bg-[#F5F8FC] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <span className="text-sm text-[#64748B]">
             Showing{" "}
-            <span className="font-semibold text-gray-900">
+            <span className="font-semibold text-[#172B4D]">
               {filteredFoodData.length}
             </span>{" "}
             of{" "}
-            <span className="font-semibold text-gray-900">
+            <span className="font-semibold text-[#172B4D]">
               {foodData.length}
             </span>{" "}
             food items
@@ -398,14 +413,14 @@ export default function ViewFood() {
           <div className="flex gap-2">
             <button
               type="button"
-              className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-500 shadow-sm transition-all hover:bg-gray-50 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl border border-[#DCE5EF] bg-white px-4 py-2 text-sm font-medium text-[#64748B] shadow-sm transition-all hover:bg-[#EAF1F8] hover:text-[#172B4D] disabled:cursor-not-allowed disabled:opacity-50"
               disabled
             >
               Previous
             </button>
             <button
               type="button"
-              className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-500 shadow-sm transition-all hover:bg-gray-50 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl border border-[#DCE5EF] bg-white px-4 py-2 text-sm font-medium text-[#64748B] shadow-sm transition-all hover:bg-[#EAF1F8] hover:text-[#172B4D] disabled:cursor-not-allowed disabled:opacity-50"
               disabled
             >
               Next

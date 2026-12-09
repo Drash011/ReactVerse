@@ -1,27 +1,47 @@
 import { createBrowserRouter } from "react-router-dom";
 
-import Home from "../pages/Home";
+// import Home from "../pages/Home";
 import AddFood from "../pages/AddFood";
 import ViewFood from "../pages/ViewFood";
 import App from "../App";
 import HomePage from "../pages/Home";
+import EditFood from "../pages/EditFood";
+import FoodDetails from "../pages/Details";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <App />,
+    Component: App ,
     children: [
       {
         index: true,
-        element: <HomePage />,
+        Component: HomePage ,
       },
       {
         path: "add",
-        element: <AddFood />,
+        Component: AddFood,
       },
       {
         path: "view",
-        element: <ViewFood />,
+        Component: ViewFood,
+      },
+      {
+        path: "edit",
+        children: [
+          {
+            path: ":foodId",
+            Component: EditFood,
+          },
+        ],
+      },
+      {
+        path: "/details",
+        children: [
+          {
+            path: ":foodId",
+            Component: FoodDetails,
+          },
+        ],
       },
     ],
   },
