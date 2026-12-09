@@ -41,9 +41,7 @@ The application features a clean UI, structured form sections, responsive layout
 
 ## 🎬 Project Explanation Video
 
-Click below to watch the complete Vehicle Management System demonstration.
-
-[▶ View Project Demo](./Car-Details%20(1).mp4)
+[▶ Watch / Download Vehicle Management System Demo](./Car-Details%20(1).mp4)
 
 ---
 
