@@ -85,9 +85,21 @@ Explore your curated food collection, log new dishes with validated forms, inspe
   <p><em>Update existing food records with pre-populated fields and instant persistence.</em></p>
 </div>
 
-> **Note:** Ensure your screenshots are saved inside `src/assets/images/` using the exact filenames above (`Home-ss.png`, `Detail-ss.png`, `Add-ss.png`, `View-ss.png`, `Edit-ss.png`).
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
+
+## 🎬 Project Explanation
+
+<div align="center">
+
+### MealMetric – Food App Demo
+
+<iframe src="https://drive.google.com/file/d/15r7nsfJGvt8G6GYmmatnnzzuDsenYA6X/view?usp=sharing"> </iframe>
+
+</div>
+
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
+
 
 ## ✦ 03 — Features
 
