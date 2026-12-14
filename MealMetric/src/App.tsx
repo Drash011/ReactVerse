@@ -7,8 +7,8 @@ export default function App() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    navigate("/", { replace: true });
-  }, [navigate]);
+    navigate("/");
+  }, []);
 
   return (
     <div>

@@ -14,7 +14,6 @@ type FoodItem = {
 };
 
 export default function ViewFood() {
-  const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
 
   const [foodData, setFoodData] = useState<FoodItem[]>(() => {
@@ -25,17 +24,6 @@ export default function ViewFood() {
     } else {
       return [];
     }
-  });
-
-  const filteredFoodData = foodData.filter((food) => {
-    const searchLower = searchTerm.toLowerCase();
-
-    return (
-      food.food_name?.toLowerCase().includes(searchLower) ||
-      food.food_category?.toLowerCase().includes(searchLower) ||
-      food.food_cuisine?.toLowerCase().includes(searchLower) ||
-      food.food_tags?.some((tag) => tag.toLowerCase().includes(searchLower))
-    );
   });
 
   const getDietBadgeStyle = (diet: string) => {
@@ -56,65 +44,16 @@ export default function ViewFood() {
   };
 
   const DeleteFood = (id: number) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this food item?",
-    );
+    const updatedFoodData = foodData.filter((food) => food.id !== id);
 
-    if (confirmDelete) {
-      const updatedFoodData = foodData.filter((food) => food.id !== id);
-      setFoodData(updatedFoodData);
-      localStorage.setItem("foodItems", JSON.stringify(updatedFoodData));
-    }
+    setFoodData(updatedFoodData);
+    localStorage.setItem("foodItems", JSON.stringify(updatedFoodData));
+
+    window.alert("Food item deleted successfully!");
   };
-
-  // const ExportFoodData = () => {
-  //   if (foodData.length === 0) {
-  //     alert("There are no food items to export.");
-  //     return;
-  //   }
-
-  //   const headings = [
-  //     "Food Name",
-  //     "Category",
-  //     "Cuisine",
-  //     "Price",
-  //     "Description",
-  //     "Image",
-  //     "Diet",
-  //     "Tags",
-  //   ];
-
-  //   const rows = foodData.map((food) => [
-  //     food.food_name,
-  //     food.food_category,
-  //     food.food_cuisine,
-  //     food.food_price,
-  //     food.food_description,
-  //     food.food_image,
-  //     food.food_diet,
-  //     (food.food_tags || []).join(", "),
-  //   ]);
-
-  //   const csvContent = [headings, ...rows]
-  //     .map((row) =>
-  //       row
-  //         .map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`)
-  //         .join(","),
-  //     )
-  //     .join("\n");
-
-  //   const file = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  //   const url = URL.createObjectURL(file);
-  //   const link = document.createElement("a");
-  //   link.href = url;
-  //   link.download = "mealnest-food-items.csv";
-  //   link.click();
-  //   URL.revokeObjectURL(url);
-  // };
 
   return (
     <div className="mx-auto max-w-7xl pb-12 px-4 sm:px-6 lg:px-8">
-      {/* Background Gradient */}
       <div
         className="absolute inset-x-0 top-0 -z-10 transform-gpu overflow-hidden blur-3xl"
         aria-hidden="true"
@@ -128,7 +67,6 @@ export default function ViewFood() {
         />
       </div>
 
-      {/* Page Header */}
       <div className="mb-8 flex flex-col items-start justify-between gap-6 border-b border-[#DCE5EF] pb-6 pt-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight text-[#172B4D] sm:text-4xl">
@@ -140,55 +78,6 @@ export default function ViewFood() {
         </div>
 
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-          {/* Search Bar */}
-          <div className="group relative w-full sm:w-80">
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <svg
-                className="h-4 w-4 text-gray-400 transition-colors group-focus-within:text-[#24466D]"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
-            </div>
-
-            <input
-              type="text"
-              placeholder="Search food, category, tags..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border border-[#DCE5EF] bg-white/80 py-2.5 pl-10 pr-10 text-sm text-[#172B4D] shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] backdrop-blur-sm transition-all placeholder:text-gray-400 focus:border-[#6F9BCB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#24466D]/15"
-            />
-
-            {searchTerm && (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 transition-colors hover:text-[#24466D]"
-                type="button"
-              >
-                <svg
-                  className="h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            )}
-          </div>
-
           <button
             type="button"
             onClick={() => navigate(`/add`)}
@@ -202,19 +91,23 @@ export default function ViewFood() {
         </div>
       </div>
 
-      {/* Food Table */}
       <div className="overflow-hidden rounded-3xl border border-[#D8E3EF] bg-white shadow-[0_18px_55px_-25px_rgba(23,43,77,0.22)]">
         <div className="border-b border-[#DCE5EF] bg-white px-5 py-4 sm:px-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-bold tracking-wide text-[#172B4D]">Food inventory</p>
-              <p className="mt-1 text-xs text-[#7B8BA1]">A clear overview of your menu items</p>
+              <p className="text-sm font-bold tracking-wide text-[#172B4D]">
+                Food inventory
+              </p>
+              <p className="mt-1 text-xs text-[#7B8BA1]">
+                A clear overview of your menu items
+              </p>
             </div>
             <span className="rounded-full border border-[#DCE7F3] bg-[#F3F7FC] px-3 py-1.5 text-xs font-semibold text-[#24466D]">
-              {filteredFoodData.length} {filteredFoodData.length === 1 ? "item" : "items"}
+              {foodData.length} {foodData.length === 1 ? "item" : "items"}
             </span>
           </div>
         </div>
+
         <div className="overflow-x-auto">
           <table className="w-full min-w-262.5 border-separate border-spacing-0 text-left">
             <thead className="bg-[#172B4D] text-[11px] uppercase tracking-[0.14em] text-white/85">
@@ -225,18 +118,19 @@ export default function ViewFood() {
                 <th className="px-6 py-4 font-bold">Dietary type</th>
                 <th className="px-6 py-4 font-bold">Tags</th>
                 <th className="px-6 py-4 text-right font-bold">Price</th>
-                <th className="rounded-tr-xl px-6 py-4 text-center font-bold">Actions</th>
+                <th className="rounded-tr-xl px-6 py-4 text-center font-bold">
+                  Actions
+                </th>
               </tr>
             </thead>
 
             <tbody className="text-sm [&>tr:nth-child(even)]:bg-[#F8FAFD]">
-              {filteredFoodData.length > 0 ? (
-                filteredFoodData.map((food) => (
+              {foodData.length > 0 ? (
+                foodData.map((food) => (
                   <tr
                     key={food.id}
                     className="group cursor-default transition-colors duration-200 hover:bg-[#EDF4FB] [&>td]:border-b [&>td]:border-[#EAF0F6] [&>td]:py-5 last:[&>td]:border-b-0"
                   >
-                    {/* Food Name & Image */}
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-4">
                         <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-[#DCE5EF] bg-[#F1F5FA] shadow-sm ring-4 ring-white transition-all duration-300 group-hover:scale-105 group-hover:border-[#A9C3DF] group-hover:shadow-md">
@@ -331,7 +225,7 @@ export default function ViewFood() {
                         <button
                           type="button"
                           title="Delete"
-                          onClick={() => DeleteFood(food.id)}
+                          onClick={() => DeleteFood()}
                           className="group/btn rounded-xl border border-[#DCE5EF] bg-white p-2.5 text-[#64748B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-red-200 hover:bg-red-50 hover:text-red-600 hover:shadow-md active:scale-95"
                         >
                           <svg
@@ -373,22 +267,12 @@ export default function ViewFood() {
                         </svg>
                       </div>
                       <h3 className="text-lg font-bold text-[#172B4D]">
-                        {searchTerm ? "No foods found" : "No food items yet"}
+                        No food items yet
                       </h3>
                       <p className="mt-1 max-w-sm text-sm text-[#64748B]">
-                        {searchTerm
-                          ? `We couldn't find anything matching "${searchTerm}". Try adjusting your search terms.`
-                          : "Your added food items will appear here. Start by adding your first food item."}
+                        Your added food items will appear here. Start by adding
+                        your first food item.
                       </p>
-                      {searchTerm && (
-                        <button
-                          type="button"
-                          onClick={() => setSearchTerm("")}
-                          className="mt-6 rounded-xl bg-[#172B4D] px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#24466D] hover:shadow-lg active:scale-95"
-                        >
-                          Clear Search
-                        </button>
-                      )}
                     </div>
                   </td>
                 </tr>
@@ -397,12 +281,11 @@ export default function ViewFood() {
           </table>
         </div>
 
-        {/* Table Footer */}
         <div className="flex flex-col gap-3 border-t border-[#DCE5EF] bg-[#F5F8FC] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
           <span className="text-sm text-[#64748B]">
             Showing{" "}
             <span className="font-semibold text-[#172B4D]">
-              {filteredFoodData.length}
+              {foodData.length}
             </span>{" "}
             of{" "}
             <span className="font-semibold text-[#172B4D]">

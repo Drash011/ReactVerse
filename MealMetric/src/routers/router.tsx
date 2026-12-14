@@ -1,6 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
 
-// import Home from "../pages/Home";
 import AddFood from "../pages/AddFood";
 import ViewFood from "../pages/ViewFood";
 import App from "../App";

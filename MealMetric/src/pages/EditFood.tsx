@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 
 export default function EditFood() {
   const { foodId } = useParams<{ foodId: string }>();
@@ -84,9 +84,11 @@ export default function EditFood() {
 
   const [selectedFood] = useState<foodItemsDataType | undefined>(() => {
     try {
-      const savedFoodItems = JSON.parse(localStorage.getItem("foodItems") || "[]");
+      const savedFoodItems = JSON.parse(
+        localStorage.getItem("foodItems") || "[]",
+      );
       return savedFoodItems.find(
-        (food: foodItemsDataType) => food.id === Number(foodId)
+        (food: foodItemsDataType) => food.id === Number(foodId),
       );
     } catch (error) {
       console.error("Unable to read food items:", error);
@@ -162,39 +164,36 @@ export default function EditFood() {
     const formErrors = validateForm();
     setErros(formErrors);
 
-    if (Object.keys(formErrors).length > 0) return;
-
-    try {
-      const savedFoodItems: foodItemsDataType[] = JSON.parse(
-        localStorage.getItem("foodItems") || "[]"
-      );
-
-      const updatedFoodItem: foodItemsDataType = {
-        id: Number(foodId),
-        food_name: allFoodData.food_name,
-        food_category: allFoodData.food_category,
-        food_cuisine: allFoodData.food_cuisine,
-        food_price: allFoodData.food_price,
-        food_description: allFoodData.food_description,
-        food_image: allFoodData.food_image,
-        food_diet: allFoodData.food_diet,
-        food_tags: allFoodData.food_tags,
-      };
-
-      const updatedFoodItems = savedFoodItems.map((food) =>
-        food.id === Number(foodId) ? updatedFoodItem : food
-      );
-
-      localStorage.setItem("foodItems", JSON.stringify(updatedFoodItems));
-      navigate("/view");
-    } catch (error) {
-      console.error("Unable to update food item:", error);
+    if (Object.keys(formErrors).length > 0) {
+      return;
     }
-  };
 
-  if (!selectedFood) {
-    return <Navigate to="/view" replace />;
-  }
+    const savedFoodItems: foodItemsDataType[] = JSON.parse(
+      localStorage.getItem("foodItems") || "[]",
+    );
+
+    const updatedFoodItem: foodItemsDataType = {
+      id: Number(foodId),
+      food_name: allFoodData.food_name,
+      food_category: allFoodData.food_category,
+      food_cuisine: allFoodData.food_cuisine,
+      food_price: allFoodData.food_price,
+      food_description: allFoodData.food_description,
+      food_image: allFoodData.food_image,
+      food_diet: allFoodData.food_diet,
+      food_tags: allFoodData.food_tags,
+    };
+
+    const updatedFoodItems = savedFoodItems.map((food) =>
+      food.id === Number(foodId) ? updatedFoodItem : food,
+    );
+
+    localStorage.setItem("foodItems", JSON.stringify(updatedFoodItems));
+
+    window.alert("Food item updated successfully!");
+
+    navigate("/view");
+  };
 
   return (
     <div className="mx-auto max-w-5xl pb-12">
@@ -535,7 +534,6 @@ export default function EditFood() {
     </div>
   );
 }
-
 
 //* useEffect(()=> {
 // let allFoodData= JSON.parse(localstorage.getItem.('foods')|| "[]");

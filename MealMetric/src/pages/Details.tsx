@@ -19,18 +19,17 @@ export default function FoodDetails() {
   const [imageError, setImageError] = useState(false);
 
   const [food] = useState<FoodItem | null>(() => {
-    try {
-      const savedFoodItems = localStorage.getItem("foodItems");
-      const foodData: FoodItem[] = savedFoodItems
-        ? JSON.parse(savedFoodItems)
-        : [];
+  const savedFoodItems = localStorage.getItem("foodItems");
 
-      return foodData.find((item) => item.id === Number(foodId)) || null;
-    } catch (error) {
-      console.error("Unable to load food details:", error);
-      return null;
-    }
-  });
+  const foodData: FoodItem[] = savedFoodItems
+    ? JSON.parse(savedFoodItems)
+    : [];
+
+  return foodData.find(
+    (item) => item.id === Number(foodId)
+  ) || null;
+});
+
 
   const getDietBadgeStyle = (diet: string) => {
     switch (diet?.toLowerCase()) {
