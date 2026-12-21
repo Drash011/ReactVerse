@@ -93,8 +93,7 @@ Explore your curated food collection, log new dishes with validated forms, inspe
 
 ### MealMetric – Food App Demo
 
-<iframe src="https://drive.google.com/file/d/15r7nsfJGvt8G6GYmmatnnzzuDsenYA6X/view?usp=sharing"> </iframe>
-
+https://drive.google.com/file/d/15r7nsfJGvt8G6GYmmatnnzzuDsenYA6X/view?usp=sharing
 </div>
 
 
