@@ -293,4 +293,8 @@ Contributions, suggestions, and improvements are welcome!
 
 </div>
 
+<<<<<<< HEAD
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:294b35,50:63866b,100:a7b18d&height=130&section=footer" width="100%" alt="Footer"/>
+=======
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:294b35,50:63866b,100:a7b18d&height=130&section=footer" width="100%" alt="Footer"/>
+>>>>>>> 70348574d74df9c6d74710240b12b18c9e21fc13
