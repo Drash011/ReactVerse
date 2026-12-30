@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
+// Interface For datatype
 interface CarData {
   carBrand: string;
   carModel: string;
@@ -19,6 +20,7 @@ interface CarData {
 
 type CarFormErrors = Partial<Record<keyof CarData, string>>;
 
+// Array for form
 const carBrands = [
   "Tata Motors",
   "Mahindra",
@@ -141,7 +143,9 @@ function isCarData(value: unknown): value is CarData {
   );
 }
 
+
 export default function Home() {
+  // State fo all feilds
   const [carBrand, setCarBrand] = useState("");
   const [carModel, setCarModel] = useState("");
   const [carYear, setCarYear] = useState(0);
@@ -158,9 +162,7 @@ export default function Home() {
   const [allCarData, setAllCarData] = useState<CarData[]>([]);
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
-
-  // Load saved records after the first render. Deferring the state updates
-  // avoids a synchronous setState call inside the effect.
+ 
   useEffect(() => {
     let isActive = true;
 
@@ -190,7 +192,7 @@ export default function Home() {
     };
   }, []);
 
-  // Save records only after the initial LocalStorage read has completed.
+  // Save all data
   useEffect(() => {
     if (!isDataLoaded) return;
 
@@ -201,6 +203,7 @@ export default function Home() {
     }
   }, [allCarData, isDataLoaded]);
 
+  // Reset form
   const resetForm = () => {
     setCarBrand("");
     setCarModel("");
@@ -217,6 +220,7 @@ export default function Home() {
     setEditIndex(null);
   };
 
+  // Error Message
   const addCarData = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -239,7 +243,8 @@ export default function Home() {
       errorMsg.carDescription = "Car Description is required";
     }
     if (!/^https?:\/\/.+/i.test(carImage.trim())) {
-      errorMsg.carImage = "Please enter a valid image URL starting with http:// or https://";
+      errorMsg.carImage =
+        "Please enter a valid image URL starting with http:// or https://";
     }
 
     setError(errorMsg);
@@ -260,6 +265,7 @@ export default function Home() {
       carImage: carImage.trim(),
     };
 
+    // Edit car
     if (editIndex !== null) {
       setAllCarData((previousData) =>
         previousData.map((car, index) => (index === editIndex ? carData : car)),
@@ -273,6 +279,7 @@ export default function Home() {
     resetForm();
   };
 
+  // Delete car
   const deleteCarData = (index: number) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this car?",
@@ -329,9 +336,9 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#f3f6f3] px-4 py-7 text-[#24342d] sm:px-6 sm:py-9 lg:px-10 xl:px-14">
-      <div className="mx-auto w-full max-w-[1450px]">
+      <div className="mx-auto w-full max-w-362.5">
         {/* TOP HEADER */}
-        <header className="relative mb-8 overflow-hidden rounded-[24px] bg-[#153d35] shadow-[0_15px_40px_rgba(21,61,53,0.12)]">
+        <header className="relative mb-8 overflow-hidden rounded-3xl bg-[#153d35] shadow-[0_15px_40px_rgba(21,61,53,0.12)]">
           <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-8 -top-20 h-64 w-64 rounded-full border border-[#8dbba1]/15" />
           <div className="pointer-events-none absolute -bottom-28 right-[30%] h-64 w-64 rounded-full bg-[#27866b]/20 blur-[80px]" />
@@ -339,14 +346,15 @@ export default function Home() {
           <div className="relative grid grid-cols-1 gap-8 px-6 py-9 sm:px-9 lg:grid-cols-[1fr_auto] lg:items-center lg:px-11 lg:py-11">
             <div>
               <div className="mb-5 flex items-center gap-3">
-                <span className="h-[2px] w-8 bg-[#9bc9a9]" />
+                <span className="h-0.5 w-8 bg-[#9bc9a9]" />
                 <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#b6d4bf]">
                   Automotive Management
                 </p>
               </div>
 
               <h1 className="text-3xl font-bold leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[46px]">
-                Vehicle <span className="font-light text-[#9bc9a9]">Management</span>
+                Vehicle{" "}
+                <span className="font-light text-[#9bc9a9]">Management</span>
               </h1>
 
               <p className="mt-4 max-w-xl text-[13px] leading-7 text-[#c4d5ca] sm:text-sm">
@@ -356,7 +364,7 @@ export default function Home() {
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                <span className="rounded-lg border border-white/15 bg-white/[0.06] px-3.5 py-2 text-[9px] font-bold tracking-[0.12em] text-[#d9e7dd]">
+                <span className="rounded-lg border border-white/15 bg-white/6 px-3.5 py-2 text-[9px] font-bold tracking-[0.12em] text-[#d9e7dd]">
                   INVENTORY CONTROL
                 </span>
                 <span className="rounded-lg border border-[#9bc9a9]/25 bg-[#9bc9a9]/10 px-3.5 py-2 text-[9px] font-bold tracking-[0.12em] text-[#b9d9c3]">
@@ -365,7 +373,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 lg:min-w-[350px]">
+            <div className="grid grid-cols-2 gap-3 lg:min-w-87.5">
               <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-5 backdrop-blur-md">
                 <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-[#9bc9a9]/15 text-xl text-[#b6d9c0]">
                   ◈
@@ -376,7 +384,9 @@ export default function Home() {
                 <h2 className="mt-2 text-3xl font-bold text-white">
                   {String(allCarData.length).padStart(2, "0")}
                 </h2>
-                <p className="mt-2 text-[10px] text-[#9bc9a9]">Vehicle records</p>
+                <p className="mt-2 text-[10px] text-[#9bc9a9]">
+                  Vehicle records
+                </p>
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-5 backdrop-blur-md">
@@ -394,7 +404,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="h-[3px] bg-gradient-to-r from-transparent via-[#8dbba1] to-transparent" />
+          <div className="h-0.75 bg-linear-to-r from-transparent via-[#8dbba1] to-transparent" />
         </header>
 
         {/* REGISTRATION FORM */}
@@ -412,7 +422,9 @@ export default function Home() {
                 </p>
               </div>
               <h2 className="text-2xl font-bold tracking-tight text-[#24342d]">
-                {editIndex !== null ? "Edit Vehicle Details" : "Register New Vehicle"}
+                {editIndex !== null
+                  ? "Edit Vehicle Details"
+                  : "Register New Vehicle"}
               </h2>
               <p className="mt-2 text-xs leading-5 text-[#89958d]">
                 {editIndex !== null
@@ -421,7 +433,7 @@ export default function Home() {
               </p>
             </div>
 
-            <span className="w-fit rounded-lg border border-[#d8e8dd] bg-[#edf5ef] px-4 py-2.5 text-[10px] font-bold tracking-[0.1em] text-[#28745b]">
+            <span className="w-fit rounded-lg border border-[#d8e8dd] bg-[#edf5ef] px-4 py-2.5 text-[10px] font-bold tracking-widest text-[#28745b]">
               {editIndex !== null ? "✎ EDIT MODE" : "✦ NEW ENTRY"}
             </span>
           </div>
@@ -452,7 +464,9 @@ export default function Home() {
                 >
                   <option value="">Select Brand</option>
                   {carBrands.map((brand) => (
-                    <option key={brand} value={brand}>{brand}</option>
+                    <option key={brand} value={brand}>
+                      {brand}
+                    </option>
                   ))}
                 </select>
                 {errorText("carBrand")}
@@ -499,7 +513,7 @@ export default function Home() {
                   {carFuels.map((fuel) => (
                     <label
                       key={fuel}
-                      className={`flex min-w-[115px] cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3.5 text-xs font-bold transition-all duration-200 ${
+                      className={`flex min-w-28.75 cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3.5 text-xs font-bold transition-all duration-200 ${
                         carFuel === fuel
                           ? "border-[#27866b] bg-[#e8f1eb] text-[#17634c] shadow-sm shadow-[#27866b]/10"
                           : "border-[#e2eae4] bg-[#f9fbf9] text-[#64736a] hover:border-[#91bba0] hover:bg-[#f1f7f2]"
@@ -563,7 +577,9 @@ export default function Home() {
               <div className={sectionNumber}>02</div>
               <div>
                 <h3 className={sectionTitle}>Price Information</h3>
-                <p className={sectionDescription}>Enter the vehicle ex-showroom price.</p>
+                <p className={sectionDescription}>
+                  Enter the vehicle ex-showroom price.
+                </p>
               </div>
             </div>
 
@@ -583,7 +599,7 @@ export default function Home() {
                   value={carPrice || ""}
                   onChange={(event) => setCarPrice(Number(event.target.value))}
                   placeholder="Enter vehicle price"
-                  className={`h-[50px] w-full rounded-xl border border-[#e1e9e3] bg-[#f8faf8] pl-11 pr-4 text-sm font-bold text-[#24342d] outline-none transition-all hover:border-[#9bb9a5] hover:bg-white focus:border-[#27866b] focus:bg-white focus:ring-4 focus:ring-[#27866b]/10 ${errorClass("carPrice")}`}
+                  className={`h-12.5 w-full rounded-xl border border-[#e1e9e3] bg-[#f8faf8] pl-11 pr-4 text-sm font-bold text-[#24342d] outline-none transition-all hover:border-[#9bb9a5] hover:bg-white focus:border-[#27866b] focus:bg-white focus:ring-4 focus:ring-[#27866b]/10 ${errorClass("carPrice")}`}
                 />
               </div>
               {errorText("carPrice")}
@@ -596,7 +612,9 @@ export default function Home() {
               <div className={sectionNumber}>03</div>
               <div>
                 <h3 className={sectionTitle}>Location Information</h3>
-                <p className={sectionDescription}>Enter the registered city and state.</p>
+                <p className={sectionDescription}>
+                  Enter the registered city and state.
+                </p>
               </div>
             </div>
 
@@ -619,7 +637,8 @@ export default function Home() {
 
               <div>
                 <label htmlFor="carState" className={labelClass}>
-                  State / Union Territory <span className="text-red-500">*</span>
+                  State / Union Territory{" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <select
                   id="carState"
@@ -631,12 +650,16 @@ export default function Home() {
                   <option value="">Select State</option>
                   <optgroup label="States">
                     {indianStates.map((state) => (
-                      <option key={state} value={state}>{state}</option>
+                      <option key={state} value={state}>
+                        {state}
+                      </option>
                     ))}
                   </optgroup>
                   <optgroup label="Union Territories">
                     {unionTerritories.map((territory) => (
-                      <option key={territory} value={territory}>{territory}</option>
+                      <option key={territory} value={territory}>
+                        {territory}
+                      </option>
                     ))}
                   </optgroup>
                 </select>
@@ -651,7 +674,9 @@ export default function Home() {
               <div className={sectionNumber}>04</div>
               <div>
                 <h3 className={sectionTitle}>Contact Information</h3>
-                <p className={sectionDescription}>Contact details associated with the vehicle.</p>
+                <p className={sectionDescription}>
+                  Contact details associated with the vehicle.
+                </p>
               </div>
             </div>
 
@@ -678,7 +703,9 @@ export default function Home() {
               <div className={sectionNumber}>05</div>
               <div>
                 <h3 className={sectionTitle}>Additional Details</h3>
-                <p className={sectionDescription}>Add a detailed description and vehicle image.</p>
+                <p className={sectionDescription}>
+                  Add a detailed description and vehicle image.
+                </p>
               </div>
             </div>
 
@@ -715,7 +742,7 @@ export default function Home() {
                 {errorText("carImage")}
 
                 {carImage.trim() && (
-                  <div className="mt-5 overflow-hidden rounded-2xl border border-[#e1e9e3] bg-[#f8faf8] p-3 sm:max-w-[490px]">
+                  <div className="mt-5 overflow-hidden rounded-2xl border border-[#e1e9e3] bg-[#f8faf8] p-3 sm:max-w-122.5">
                     <div className="flex items-center justify-between px-2 py-3">
                       <div>
                         <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#52635a]">
@@ -757,16 +784,18 @@ export default function Home() {
               <button
                 type="button"
                 onClick={resetForm}
-                className="h-[49px] rounded-xl border border-[#dfe7e0] bg-white px-7 text-xs font-bold text-[#5c6b61] transition-all duration-200 hover:border-[#aabdaf] hover:bg-[#edf3ee] active:scale-[0.98]"
+                className="h-12.25 rounded-xl border border-[#dfe7e0] bg-white px-7 text-xs font-bold text-[#5c6b61] transition-all duration-200 hover:border-[#aabdaf] hover:bg-[#edf3ee] active:scale-[0.98]"
               >
                 {editIndex !== null ? "Cancel Editing" : "Reset Form"}
               </button>
 
               <button
                 type="submit"
-                className="group flex h-[49px] items-center justify-center gap-3 rounded-xl bg-[#153d35] px-8 text-xs font-bold tracking-wide text-white shadow-lg shadow-[#153d35]/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#21634f] hover:shadow-xl active:translate-y-0 active:scale-[0.98]"
+                className="group flex h-12.25 items-center justify-center gap-3 rounded-xl bg-[#153d35] px-8 text-xs font-bold tracking-wide text-white shadow-lg shadow-[#153d35]/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#21634f] hover:shadow-xl active:translate-y-0 active:scale-[0.98]"
               >
-                <span>{editIndex !== null ? "Update Vehicle" : "Register Vehicle"}</span>
+                <span>
+                  {editIndex !== null ? "Update Vehicle" : "Register Vehicle"}
+                </span>
                 <span className="text-base text-[#a9d0b3] transition-transform group-hover:translate-x-1">
                   →
                 </span>
@@ -794,12 +823,14 @@ export default function Home() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex min-w-[150px] items-center gap-3 rounded-xl border border-[#e2eae4] bg-[#f8faf8] px-4 py-3">
+              <div className="flex min-w-37.5 items-center gap-3 rounded-xl border border-[#e2eae4] bg-[#f8faf8] px-4 py-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e8f1eb] text-lg text-[#28745b]">
                   ◈
                 </div>
                 <div>
-                  <p className="text-[10px] font-semibold text-[#89958d]">Total Vehicles</p>
+                  <p className="text-[10px] font-semibold text-[#89958d]">
+                    Total Vehicles
+                  </p>
                   <p className="mt-0.5 text-xl font-bold text-[#24342d]">
                     {String(allCarData.length).padStart(2, "0")}
                   </p>
@@ -808,14 +839,16 @@ export default function Home() {
 
               <div className="flex items-center gap-2 rounded-xl border border-[#d7e8db] bg-[#edf5ef] px-4 py-3">
                 <span className="h-2 w-2 rounded-full bg-[#32966b]" />
-                <span className="text-[10px] font-bold text-[#28745b]">Active Inventory</span>
+                <span className="text-[10px] font-bold text-[#28745b]">
+                  Active Inventory
+                </span>
               </div>
             </div>
           </div>
 
           {allCarData.length > 0 ? (
             <div className="w-full overflow-x-auto">
-              <table className="w-full min-w-[1400px] border-collapse text-left">
+              <table className="w-full min-w-350 border-collapse text-left">
                 <thead>
                   <tr className="border-b border-[#e6ede7] bg-[#f7f9f7]">
                     {[
@@ -835,7 +868,7 @@ export default function Home() {
                     ].map((heading) => (
                       <th
                         key={heading}
-                        className="whitespace-nowrap px-3 py-5 text-center text-[9px] font-extrabold uppercase tracking-[0.1em] text-[#718077]"
+                        className="whitespace-nowrap px-3 py-5 text-center text-[9px] font-extrabold uppercase tracking-widest text-[#718077]"
                       >
                         {heading}
                       </th>
@@ -867,10 +900,14 @@ export default function Home() {
                       </td>
 
                       <td className="px-3 py-5 text-center">
-                        <span className="text-xs font-bold text-[#283a30]">{car.carBrand}</span>
+                        <span className="text-xs font-bold text-[#283a30]">
+                          {car.carBrand}
+                        </span>
                       </td>
                       <td className="px-3 py-5 text-center">
-                        <span className="text-xs font-semibold text-[#607067]">{car.carModel}</span>
+                        <span className="text-xs font-semibold text-[#607067]">
+                          {car.carModel}
+                        </span>
                       </td>
                       <td className="px-3 py-5 text-center">
                         <span className="rounded-lg bg-[#f0f4f0] px-2.5 py-1.5 text-[10px] font-bold text-[#52635a]">
@@ -888,7 +925,7 @@ export default function Home() {
                         </span>
                       </td>
                       <td className="px-3 py-5">
-                        <div className="flex max-w-[150px] flex-wrap justify-center gap-1.5">
+                        <div className="flex max-w-37.5 flex-wrap justify-center gap-1.5">
                           {car.carColor.map((color) => (
                             <span
                               key={color}
@@ -908,17 +945,21 @@ export default function Home() {
                         </span>
                       </td>
                       <td className="px-3 py-5 text-center">
-                        <span className="text-xs font-medium text-[#607067]">{car.carCity}</span>
+                        <span className="text-xs font-medium text-[#607067]">
+                          {car.carCity}
+                        </span>
                       </td>
                       <td className="px-3 py-5 text-center">
-                        <span className="text-xs font-medium text-[#607067]">{car.carState}</span>
+                        <span className="text-xs font-medium text-[#607067]">
+                          {car.carState}
+                        </span>
                       </td>
-                      <td className="max-w-[160px] break-all px-3 py-5 text-center">
+                      <td className="max-w-40 break-all px-3 py-5 text-center">
                         <span className="text-[10px] font-semibold text-[#28745b]">
                           {car.carEmail}
                         </span>
                       </td>
-                      <td className="max-w-[180px] px-3 py-5">
+                      <td className="max-w-45 px-3 py-5">
                         <p className="line-clamp-3 text-[11px] leading-5 text-[#849087]">
                           {car.carDescription}
                         </p>
@@ -968,7 +1009,10 @@ export default function Home() {
 
           <div className="flex flex-col justify-between gap-2 border-t border-[#edf1ed] bg-[#f8faf8] px-5 py-4 sm:flex-row sm:items-center sm:px-8">
             <p className="text-[10px] font-semibold text-[#89958d]">
-              Total <span className="font-extrabold text-[#283a30]">{allCarData.length}</span>{" "}
+              Total{" "}
+              <span className="font-extrabold text-[#283a30]">
+                {allCarData.length}
+              </span>{" "}
               vehicle records
             </p>
             <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-[#9aa69e]">
